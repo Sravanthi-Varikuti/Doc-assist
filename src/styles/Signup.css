@@ -1,0 +1,126 @@
+/* Reset and full height */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Full-page background container */
+.auth-page {
+  min-height: 100vh;   /* always 100% viewport height */
+  width: 100vw;        /* always 100% viewport width */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Background image */
+  background: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR898w9galn4OZMKrRbluNaPpNj_q69OoLZ-g&s")
+              no-repeat center center;
+  background-size: cover;  
+  background-attachment: fixed;
+
+  position: relative;
+  overflow: hidden;
+}
+
+/* Dark overlay */
+.auth-page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 0;
+}
+
+/* Card container */
+.auth-card {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 40px;
+  border-radius: 16px;
+  width: 380px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  animation: fadeIn 1s ease-in;
+}
+
+/* Titles */
+.title {
+  font-size: 26px;
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+/* Inputs */
+.auth-form input {
+  width: 100%;
+  padding: 12px 15px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  outline: none;
+  transition: all 0.3s;
+  font-size: 15px;
+}
+
+.auth-form input:focus {
+  border-color: #ff7b00;
+  box-shadow: 0 0 8px rgba(255, 123, 0, 0.3);
+}
+
+/* Button */
+.btn.primary {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #ff7b00, #ffb300);
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn.primary:hover {
+  background: linear-gradient(135deg, #e66a00, #ff9900);
+}
+
+/* Switch text */
+.switch-text {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #444;
+}
+
+.switch-text a {
+  color: #ff7b00;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.switch-text a:hover {
+  text-decoration: underline;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
